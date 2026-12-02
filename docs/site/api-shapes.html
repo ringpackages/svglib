@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas, shapes, paths and text · SVGLib</title>
+<meta name="description" content="The SVGWriter class: canvas settings, basic shapes, paths and text.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html" class="cur">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Canvas, shapes, paths and text</h1><p class="lead">The SVGWriter class: canvas settings, basic shapes, paths and text.</p>
+<h2 id="svgwriter-class">SVGWriter Class<a class="anchor" href="#svgwriter-class">#</a></h2>
+<h3 id="constructor">Constructor<a class="anchor" href="#constructor">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg = <span class="k">new</span> <span class="t">SVGWriter</span>(width, height)</code></pre></div>
+<h2 id="canvas-settings">Canvas Settings<a class="anchor" href="#canvas-settings">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setSize(w, h)</code></td><td>Set canvas size</td></tr><tr><td><code>setViewBox(x, y, w, h)</code></td><td>Set viewBox</td></tr><tr><td><code>setBackground(color)</code></td><td>Set background color</td></tr></tbody></table></div>
+<h2 id="basic-shapes">Basic Shapes<a class="anchor" href="#basic-shapes">#</a></h2>
+<h3 id="rectangle">Rectangle<a class="anchor" href="#rectangle">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addRect</span>(x, y, width, height, options)
+svg.<span class="f">addRoundedRect</span>(x, y, width, height, radius, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">100</span>, <span class="n">60</span>, [:fill = <span class="s">"blue"</span>, :stroke = <span class="s">"navy"</span>, :strokeWidth = <span class="n">2</span>])
+svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">60</span>, <span class="n">10</span>, [:fill = <span class="s">"coral"</span>])</code></pre></div>
+<h3 id="circle-ellipse">Circle &amp; Ellipse<a class="anchor" href="#circle-ellipse">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addCircle</span>(cx, cy, r, options)
+svg.<span class="f">addEllipse</span>(cx, cy, rx, ry, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addCircle</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">50</span>, [:fill = <span class="s">"red"</span>, :opacity = <span class="n">0.8</span>])
+svg.<span class="f">addEllipse</span>(<span class="n">200</span>, <span class="n">100</span>, <span class="n">60</span>, <span class="n">30</span>, [:fill = <span class="s">"green"</span>])</code></pre></div>
+<h3 id="line">Line<a class="anchor" href="#line">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addLine</span>(x1, y1, x2, y2, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># stroke defaults to "black" if not specified</span>
+svg.<span class="f">addLine</span>(<span class="n">10</span>, <span class="n">10</span>, <span class="n">200</span>, <span class="n">10</span>, [:stroke = <span class="s">"red"</span>, :strokeWidth = <span class="n">3</span>])
+svg.<span class="f">addLine</span>(<span class="n">10</span>, <span class="n">30</span>, <span class="n">200</span>, <span class="n">30</span>, [:stroke = <span class="s">"blue"</span>, :strokeDash = <span class="s">"8,4"</span>])</code></pre></div>
+<h3 id="polyline-polygon">Polyline &amp; Polygon<a class="anchor" href="#polyline-polygon">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addPolyline</span>(points, options)   <span class="c"># points = [[x1,y1], [x2,y2], ...]</span>
+svg.<span class="f">addPolygon</span>(points, options)</code></pre></div>
+<h3 id="triangle-star">Triangle &amp; Star<a class="anchor" href="#triangle-star">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addTriangle</span>(x1, y1, x2, y2, x3, y3, options)
+svg.<span class="f">addStar</span>(cx, cy, outerR, innerR, numPoints, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addStar</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">50</span>, <span class="n">25</span>, <span class="n">5</span>, [:fill = <span class="s">"gold"</span>, :stroke = <span class="s">"orange"</span>, :strokeWidth = <span class="n">1</span>])</code></pre></div>
+<h3 id="arc">Arc<a class="anchor" href="#arc">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addArc</span>(cx, cy, r, startAngle, endAngle, options)</code></pre></div>
+<p>Arc defaults: <code>:fill = "none"</code>, <code>:stroke = "black"</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addArc</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">60</span>, <span class="n">0</span>, <span class="n">270</span>, [:stroke = <span class="s">"purple"</span>, :strokeWidth = <span class="n">3</span>])</code></pre></div>
+<h2 id="paths">Paths<a class="anchor" href="#paths">#</a></h2>
+<h3 id="direct-path">Direct Path<a class="anchor" href="#direct-path">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addPath</span>(d, options)</code></pre></div>
+<h3 id="path-builder">Path Builder<a class="anchor" href="#path-builder">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>path = svg.<span class="f">createPath</span>()
+path.<span class="f">moveTo</span>(x, y)
+path.<span class="f">lineTo</span>(x, y)
+path.<span class="f">horizontalTo</span>(x)
+path.<span class="f">verticalTo</span>(y)
+path.<span class="f">curveTo</span>(x1, y1, x2, y2, x, y)       <span class="c"># Cubic bezier</span>
+path.<span class="f">smoothCurveTo</span>(x2, y2, x, y)         <span class="c"># Smooth cubic</span>
+path.<span class="f">quadraticTo</span>(x1, y1, x, y)           <span class="c"># Quadratic bezier</span>
+path.<span class="f">smoothQuadraticTo</span>(x, y)             <span class="c"># Smooth quadratic</span>
+path.<span class="f">arcTo</span>(rx, ry, rotation, largeArc, sweep, x, y)
+path.<span class="f">closePath</span>()
+path.<span class="f">draw</span>(options)                        <span class="c"># Renders the path</span></code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>path = svg.<span class="f">createPath</span>()
+path.<span class="f">moveTo</span>(<span class="n">50</span>, <span class="n">50</span>)
+path.<span class="f">curveTo</span>(<span class="n">100</span>, <span class="n">0</span>, <span class="n">150</span>, <span class="n">100</span>, <span class="n">200</span>, <span class="n">50</span>)
+path.<span class="f">lineTo</span>(<span class="n">200</span>, <span class="n">150</span>)
+path.<span class="f">closePath</span>()
+path.<span class="f">draw</span>([:fill = <span class="s">"blue"</span>, :stroke = <span class="s">"navy"</span>, :strokeWidth = <span class="n">1</span>])</code></pre></div>
+<h2 id="text">Text<a class="anchor" href="#text">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addText</span>(text, x, y, options)
+svg.<span class="f">addTextCentered</span>(text, x, y, options)
+svg.<span class="f">addMultilineText</span>(lines, x, y, lineHeight, options)
+svg.<span class="f">addTextPath</span>(text, pathId, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addText</span>(<span class="s">"Hello!"</span>, <span class="n">20</span>, <span class="n">40</span>, [:fill = <span class="s">"black"</span>, :fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>])
+svg.<span class="f">addTextCentered</span>(<span class="s">"Centered"</span>, <span class="n">200</span>, <span class="n">150</span>, [:fill = <span class="s">"blue"</span>, :fontSize = <span class="n">14</span>])
+svg.<span class="f">addMultilineText</span>([<span class="s">"Line one"</span>, <span class="s">"Line two"</span>], <span class="n">20</span>, <span class="n">60</span>, <span class="n">22</span>, [:fill = <span class="s">"#333"</span>, :fontSize = <span class="n">13</span>])</code></pre></div>
+<div class="pager"><a href="options.html"><small>Previous</small>Options reference</a><a class="next" href="api-effects.html"><small>Next</small>Gradients, patterns, filters and groups</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

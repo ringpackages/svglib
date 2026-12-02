@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options reference · SVGLib</title>
+<meta name="description" content="The options list that every drawing function accepts.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html" class="cur">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Options reference</h1><p class="lead">The options list that every drawing function accepts.</p>
+<p>Every drawing function accepts an <code>options</code> list as its final argument. Pass <code>NULL</code> to use all defaults.</p>
+<h2 id="style-options">Style Options<a class="anchor" href="#style-options">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:fill</code></td><td>color</td><td><code>"black"</code></td><td>Fill color</td></tr><tr><td><code>:stroke</code></td><td>color</td><td><code>"none"</code></td><td>Stroke color</td></tr><tr><td><code>:strokeWidth</code></td><td>number</td><td><code>1</code></td><td>Stroke width in pixels</td></tr><tr><td><code>:strokeDash</code></td><td>string</td><td>—</td><td>Dash pattern, e.g. <code>"5,3"</code></td></tr><tr><td><code>:strokeLineCap</code></td><td>string</td><td>—</td><td><code>"butt"</code>, <code>"round"</code>, <code>"square"</code></td></tr><tr><td><code>:strokeLineJoin</code></td><td>string</td><td>—</td><td><code>"miter"</code>, <code>"round"</code>, <code>"bevel"</code></td></tr><tr><td><code>:opacity</code></td><td>0–1</td><td>—</td><td>Overall opacity</td></tr><tr><td><code>:fillOpacity</code></td><td>0–1</td><td>—</td><td>Fill opacity</td></tr><tr><td><code>:strokeOpacity</code></td><td>0–1</td><td>—</td><td>Stroke opacity</td></tr><tr><td><code>:filter</code></td><td>URL string</td><td>—</td><td>From <code>createBlurFilter</code> etc.</td></tr><tr><td><code>:clipPath</code></td><td>URL string</td><td>—</td><td>From <code>createCircleClip</code> etc.</td></tr><tr><td><code>:markerEnd</code></td><td>marker ID</td><td>—</td><td>From <code>createArrowMarker</code> etc.</td></tr><tr><td><code>:markerStart</code></td><td>marker ID</td><td>—</td><td>From <code>createArrowMarker</code> etc.</td></tr><tr><td><code>:id</code></td><td>string</td><td>—</td><td>Element <code>id</code> attribute</td></tr><tr><td><code>:class</code></td><td>string</td><td>—</td><td>Element <code>class</code> attribute</td></tr></tbody></table></div>
+<h2 id="transform-options">Transform Options<a class="anchor" href="#transform-options">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:transform</code></td><td>string</td><td>Raw SVG transform (overrides all below)</td></tr><tr><td><code>:translate</code></td><td><code>[x, y]</code></td><td>Translate</td></tr><tr><td><code>:rotate</code></td><td>angle or <code>[angle, cx, cy]</code></td><td>Rotate</td></tr><tr><td><code>:scale</code></td><td>factor or <code>[sx, sy]</code></td><td>Scale</td></tr><tr><td><code>:skewX</code></td><td>angle</td><td>Skew on X axis</td></tr><tr><td><code>:skewY</code></td><td>angle</td><td>Skew on Y axis</td></tr></tbody></table></div>
+<h2 id="text-specific-options">Text-Specific Options<a class="anchor" href="#text-specific-options">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:fontSize</code></td><td>number</td><td><code>14</code></td><td>Font size</td></tr><tr><td><code>:fontFamily</code></td><td>string</td><td><code>"Arial, sans-serif"</code></td><td>Font family</td></tr><tr><td><code>:fontWeight</code></td><td>string</td><td><code>"normal"</code></td><td><code>"normal"</code>, <code>"bold"</code>, <code>"lighter"</code></td></tr><tr><td><code>:fontStyle</code></td><td>string</td><td><code>"normal"</code></td><td><code>"normal"</code>, <code>"italic"</code>, <code>"oblique"</code></td></tr><tr><td><code>:textAnchor</code></td><td>string</td><td><code>"start"</code></td><td><code>"start"</code>, <code>"middle"</code>, <code>"end"</code></td></tr><tr><td><code>:dominantBaseline</code></td><td>string</td><td>—</td><td><code>"auto"</code>, <code>"middle"</code>, <code>"hanging"</code></td></tr><tr><td><code>:textDecoration</code></td><td>string</td><td>—</td><td><code>"underline"</code>, <code>"line-through"</code></td></tr></tbody></table></div>
+<p><strong>Important defaults:</strong></p>
+<ul><li><code>addLine</code> defaults <code>:stroke</code> to <code>"black"</code> when not specified (lines are invisible without a stroke).</li><li><code>addArc</code> defaults <code>:fill</code> to <code>"none"</code> and <code>:stroke</code> to <code>"black"</code>.</li><li>All other shapes default <code>:fill</code> to <code>"black"</code> and <code>:stroke</code> to <code>"none"</code>.</li></ul>
+<h2 id="api-reference">API Reference<a class="anchor" href="#api-reference">#</a></h2>
+<div class="pager"><a href="tips.html"><small>Previous</small>Migration, tips and troubleshooting</a><a class="next" href="api-shapes.html"><small>Next</small>Canvas, shapes, paths and text</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration, tips and troubleshooting · SVGLib</title>
+<meta name="description" content="Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html" class="cur">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Migration, tips and troubleshooting</h1><p class="lead">Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.</p>
+<h2 id="migration-guide-v1x-to-v20">Migration guide (v1.x to v2.0)<a class="anchor" href="#migration-guide-v1x-to-v20">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>v1.x</th><th>v2.0</th></tr></thead><tbody><tr><td><code>svg.setFill("blue")</code> then <code>svg.addRect(...)</code></td><td><code>svg.addRect(..., [:fill = "blue"])</code></td></tr><tr><td><code>svg.setStroke("black", 2)</code></td><td>Pass <code>:stroke = "black", :strokeWidth = 2</code> in options</td></tr><tr><td><code>svg.noFill()</code></td><td>Pass <code>:fill = "none"</code> in options</td></tr><tr><td><code>svg.noStroke()</code></td><td>Omit <code>:stroke</code> (default is <code>"none"</code>)</td></tr><tr><td><code>svg.resetStyle()</code></td><td>No-op; each call is already independent</td></tr><tr><td><code>svg.setFillOpacity(0.5)</code></td><td>Pass <code>:fillOpacity = 0.5</code> in options</td></tr><tr><td><code>svg.setStrokeDash("5,3")</code></td><td>Pass <code>:strokeDash = "5,3"</code> in options</td></tr><tr><td><code>svg.setFont("Arial", 16)</code></td><td>Pass <code>:fontFamily = "Arial", :fontSize = 16</code> in options</td></tr></tbody></table></div>
+<h2 id="tips">Tips<a class="anchor" href="#tips">#</a></h2>
+<ol><li>Pass <code>NULL</code> as options when you want all defaults.</li><li>Gradients and pattern URLs are plain strings; pass them as the <code>:fill</code> value.</li><li>Use <code>beginGroup</code> / <code>endGroup</code> to apply a shared transform or filter to many elements at once.</li><li>Filters can be performance-heavy; use them sparingly.</li><li>Use <code>setViewBox</code> to make SVGs scale responsively.</li></ol>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Issue</th><th>Solution</th></tr></thead><tbody><tr><td>Shape invisible</td><td>Check <code>:fill</code> and <code>:stroke</code>; shapes with neither are not visible</td></tr><tr><td>Line not showing</td><td><code>addLine</code> needs <code>:stroke</code>; it defaults to <code>"black"</code> but custom colors must be set</td></tr><tr><td>Colors not applying</td><td>Ensure colors are strings in quotes</td></tr><tr><td>Text cut off</td><td>Increase canvas size or adjust x/y position</td></tr><tr><td>Gradients not working</td><td>Ensure stops are in 0–100 range</td></tr><tr><td>File not saving</td><td>Check file path and write permissions</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="options.html"><small>Next</small>Options reference</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

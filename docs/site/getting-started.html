@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · SVGLib</title>
+<meta name="description" content="Install the package and create the first SVG files.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and create the first SVG files.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install svglib from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<h3 id="simple-svg">Simple SVG<a class="anchor" href="#simple-svg">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+svg.<span class="f">addCircle</span>(<span class="n">200</span>, <span class="n">150</span>, <span class="n">50</span>, [:fill = <span class="s">"blue"</span>])
+svg.<span class="f">save</span>(<span class="s">"circle.svg"</span>)</code></pre></div>
+<h3 id="quick-function">Quick function<a class="anchor" href="#quick-function">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+elements = [
+    [<span class="s">"rect"</span>,   <span class="n">10</span>, <span class="n">10</span>, <span class="n">80</span>, <span class="n">50</span>, [:fill = <span class="s">"blue"</span>]],
+    [<span class="s">"circle"</span>, <span class="n">150</span>, <span class="n">35</span>, <span class="n">30</span>,    [:fill = <span class="s">"red"</span>]],
+    [<span class="s">"text"</span>,   <span class="s">"Hello!"</span>, <span class="n">10</span>, <span class="n">90</span>, [:fontSize = <span class="n">16</span>]]
+]
+quickSVG(<span class="s">"output.svg"</span>, <span class="n">200</span>, <span class="n">100</span>, elements)</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="examples.html"><small>Next</small>Complete examples</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

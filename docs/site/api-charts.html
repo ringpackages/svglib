@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts, diagrams, icons and output · SVGLib</title>
+<meta name="description" content="Bar, line, pie and donut charts, flowcharts, org charts, icons and saving.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html" class="cur">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Charts, diagrams, icons and output</h1><p class="lead">Bar, line, pie and donut charts, flowcharts, org charts, icons and saving.</p>
+<h2 id="charts">Charts<a class="anchor" href="#charts">#</a></h2>
+<p>All chart functions accept a <code>data</code> list with <code>:labels</code> and <code>:values</code> keys.</p>
+<h3 id="bar-chart">Bar Chart<a class="anchor" href="#bar-chart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addBarChart</span>(data, x, y, width, height, options)</code></pre></div>
+<p>Chart options: <code>:title</code>, <code>:colors</code> (array), <code>:showValues</code> (true/false)</p>
+<h3 id="line-chart">Line Chart<a class="anchor" href="#line-chart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addLineChart</span>(data, x, y, width, height, options)</code></pre></div>
+<p>Chart options: <code>:title</code>, <code>:color</code></p>
+<h3 id="pie-chart">Pie Chart<a class="anchor" href="#pie-chart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addPieChart</span>(data, cx, cy, radius, options)</code></pre></div>
+<p>Chart options: <code>:title</code>, <code>:colors</code>, <code>:showLegend</code></p>
+<h3 id="donut-chart">Donut Chart<a class="anchor" href="#donut-chart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addDonutChart</span>(data, cx, cy, outerR, innerR, options)</code></pre></div>
+<p>Chart options: <code>:title</code>, <code>:colors</code>, <code>:centerText</code></p>
+<p><strong>Data format:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>data = [
+    :labels = [<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>],
+    :values = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+]</code></pre></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>data = [:labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>], :values = [<span class="n">30</span>, <span class="n">45</span>, <span class="n">60</span>]]
+svg.<span class="f">addBarChart</span>(data, <span class="n">20</span>, <span class="n">20</span>, <span class="n">360</span>, <span class="n">260</span>, [:title = <span class="s">"Monthly Trend"</span>, :showValues = <span class="k">true</span>])</code></pre></div>
+<h2 id="diagrams">Diagrams<a class="anchor" href="#diagrams">#</a></h2>
+<h3 id="flowchart">Flowchart<a class="anchor" href="#flowchart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addFlowchartBox</span>(text, x, y, width, height, options)
+svg.<span class="f">addConnector</span>(x1, y1, x2, y2, options)</code></pre></div>
+<p>Box options: <code>:type</code> (<code>"rect"</code>, <code>"rounded"</code>, <code>"diamond"</code>, <code>"oval"</code>, <code>"parallelogram"</code>), <code>:fill</code>, <code>:textColor</code></p>
+<p>Connector options: <code>:type</code> (<code>"line"</code>, <code>"elbow"</code>, <code>"curve"</code>), <code>:arrow</code> (true/false)</p>
+<h3 id="org-chart">Org Chart<a class="anchor" href="#org-chart">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addOrgChartBox</span>(name, title, x, y, width, height, options)</code></pre></div>
+<p>Options: <code>:fill</code></p>
+<h2 id="icons">Icons<a class="anchor" href="#icons">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addCheckmark</span>(x, y, size, options)   <span class="c"># options: :color</span>
+svg.<span class="f">addCross</span>(x, y, size, options)
+svg.<span class="f">addPlus</span>(x, y, size, options)
+svg.<span class="f">addMinus</span>(x, y, size, options)
+svg.<span class="f">addArrowIcon</span>(x, y, size, direction, options)</code></pre></div>
+<p>Directions for <code>addArrowIcon</code>: <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, <code>"right"</code></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addCheckmark</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">40</span>, [:color = <span class="s">"green"</span>])
+svg.<span class="f">addArrowIcon</span>(<span class="n">80</span>, <span class="n">20</span>, <span class="n">40</span>, <span class="s">"right"</span>, [:color = <span class="s">"blue"</span>])</code></pre></div>
+<h2 id="output">Output<a class="anchor" href="#output">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">save</span>(filename)    <span class="c"># Save to file, returns true on success</span>
+svg.<span class="f">toString</span>()        <span class="c"># Get SVG as a string</span>
+svg.<span class="f">toDataURI</span>()       <span class="c"># Get as data URI</span></code></pre></div>
+<div class="pager"><a href="api-effects.html"><small>Previous</small>Gradients, patterns, filters and groups</a><a class="next" href="api-colors.html"><small>Next</small>Colors and constants</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

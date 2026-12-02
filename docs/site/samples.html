@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · SVGLib</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html" class="cur">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingSVGLib</code>. Each sample writes <code>.svg</code> files to the current folder. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#svglibdemoring"><code>svglib_demo.ring</code></a></td><td>A demo of the features of the library</td><td><a href="https://github.com/ringpackages/svglib/blob/main/samples/UsingSVGLib/svglib_demo.ring">GitHub</a></td></tr><tr><td><a href="#svglogoring"><code>svg_logo.ring</code></a></td><td>A logo</td><td><a href="https://github.com/ringpackages/svglib/blob/main/samples/UsingSVGLib/svg_logo.ring">GitHub</a></td></tr><tr><td><a href="#svginforing"><code>svg_info.ring</code></a></td><td>An information graphic</td><td><a href="https://github.com/ringpackages/svglib/blob/main/samples/UsingSVGLib/svg_info.ring">GitHub</a></td></tr><tr><td><a href="#svgprocessring"><code>svg_process.ring</code></a></td><td>A process diagram</td><td><a href="https://github.com/ringpackages/svglib/blob/main/samples/UsingSVGLib/svg_process.ring">GitHub</a></td></tr><tr><td><a href="#svgdiagramsring"><code>svg_diagrams.ring</code></a></td><td>Diagrams (shared by Azzeddine Remmal in the Ring group)</td><td><a href="https://github.com/ringpackages/svglib/blob/main/samples/UsingSVGLib/svg_diagrams.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="svglibdemoring">svglib_demo.ring<a class="anchor" href="#svglibdemoring">#</a></h3>
+<details class="src"><summary>samples/UsingSVGLib/svglib_demo.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSVGLib/svglib_demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    SVGLib Demo - SVG Graphics Creation in Ring
+*/</span>
+
+<span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   SVGLib Demo - SVG Graphics in Ring"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+
+    <span class="c"># Demo 1: Basic Shapes</span>
+    ? <span class="s">"Demo 1: Creating basic shapes..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">80</span>, <span class="n">60</span>, [:fill = <span class="s">"blue"</span>])
+    svg.<span class="f">addCircle</span>(<span class="n">180</span>, <span class="n">50</span>, <span class="n">40</span>, [:fill = <span class="s">"red"</span>])
+    svg.<span class="f">addEllipse</span>(<span class="n">300</span>, <span class="n">50</span>, <span class="n">50</span>, <span class="n">30</span>, [:fill = <span class="s">"green"</span>])
+    svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">120</span>, <span class="n">80</span>, <span class="n">60</span>, <span class="n">10</span>, [:fill = <span class="s">"orange"</span>])
+    svg.<span class="f">addTriangle</span>(<span class="n">180</span>, <span class="n">100</span>, <span class="n">140</span>, <span class="n">180</span>, <span class="n">220</span>, <span class="n">180</span>, [:fill = <span class="s">"purple"</span>])
+    svg.<span class="f">addPolygon</span>([[<span class="n">280</span>, <span class="n">100</span>], [<span class="n">320</span>, <span class="n">120</span>], [<span class="n">340</span>, <span class="n">160</span>], [<span class="n">300</span>, <span class="n">180</span>], [<span class="n">260</span>, <span class="n">160</span>]], [:fill = <span class="s">"teal"</span>])
+    svg.<span class="f">addStar</span>(<span class="n">70</span>, <span class="n">250</span>, <span class="n">40</span>, <span class="n">20</span>, <span class="n">5</span>, [:fill = <span class="s">"crimson"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo1_shapes.svg"</span>)
+        ? <span class="s">"  Created: demo1_shapes.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo1_shapes.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 2: Lines and Strokes</span>
+    ? <span class="s">"Demo 2: Creating lines and strokes..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#F5F5F5"</span>)
+
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">30</span>, <span class="n">180</span>, <span class="n">30</span>, [:stroke = <span class="s">"black"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">60</span>, <span class="n">180</span>, <span class="n">60</span>, [:stroke = <span class="s">"red"</span>,   :strokeWidth = <span class="n">3</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">90</span>, <span class="n">180</span>, <span class="n">90</span>, [:stroke = <span class="s">"blue"</span>,  :strokeWidth = <span class="n">4</span>, :fill = <span class="s">"none"</span>, :strokeDash = <span class="s">"10,5"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">120</span>, <span class="n">180</span>, <span class="n">120</span>, [:stroke = <span class="s">"green"</span>, :strokeWidth = <span class="n">3</span>, :fill = <span class="s">"none"</span>, :strokeLineCap = <span class="s">"round"</span>])
+
+    svg.<span class="f">addPolyline</span>([[<span class="n">220</span>, <span class="n">30</span>], [<span class="n">260</span>, <span class="n">70</span>], [<span class="n">300</span>, <span class="n">40</span>], [<span class="n">340</span>, <span class="n">80</span>], [<span class="n">380</span>, <span class="n">50</span>]],
+        [:stroke = <span class="s">"coral"</span>, :strokeWidth = <span class="n">3</span>, :fill = <span class="s">"none"</span>])
+
+    svg.<span class="f">addArc</span>(<span class="n">100</span>, <span class="n">220</span>, <span class="n">50</span>, <span class="n">0</span>, <span class="n">270</span>, [:stroke = <span class="s">"maroon"</span>, :strokeWidth = <span class="n">3</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo2_lines.svg"</span>)
+        ? <span class="s">"  Created: demo2_lines.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo2_lines.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 3: Text</span>
+    ? <span class="s">"Demo 3: Creating text elements..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addText</span>(<span class="s">"Hello, SVG World!"</span>, <span class="n">20</span>, <span class="n">40</span>,  [:fill = <span class="s">"black"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Bold Text"</span>,         <span class="n">20</span>, <span class="n">80</span>,  [:fill = <span class="s">"blue"</span>,   :fontWeight = <span class="s">"bold"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Italic Text"</span>,       <span class="n">20</span>, <span class="n">120</span>, [:fill = <span class="s">"green"</span>,  :fontStyle = <span class="s">"italic"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Large Text"</span>,        <span class="n">20</span>, <span class="n">170</span>, [:fill = <span class="s">"red"</span>,    :fontSize = <span class="n">28</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Custom Font"</span>,       <span class="n">20</span>, <span class="n">210</span>, [:fill = <span class="s">"purple"</span>, :fontFamily = <span class="s">"Georgia, serif"</span>, :fontSize = <span class="n">20</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Centered Text"</span>, <span class="n">200</span>, <span class="n">260</span>, [:fill = <span class="s">"orange"</span>, :fontSize = <span class="n">18</span>])
+    svg.<span class="f">addMultilineText</span>([<span class="s">"Line 1: Hello"</span>, <span class="s">"Line 2: World"</span>, <span class="s">"Line 3: SVG!"</span>], <span class="n">280</span>, <span class="n">40</span>, <span class="n">20</span>,
+        [:fill = <span class="s">"teal"</span>, :fontSize = <span class="n">14</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo3_text.svg"</span>)
+        ? <span class="s">"  Created: demo3_text.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo3_text.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 4: Gradients</span>
+    ? <span class="s">"Demo 4: Creating gradients..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    grad1 = svg.<span class="f">createLinearGradient</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">100</span>, <span class="n">0</span>, [[<span class="n">0</span>, <span class="s">"blue"</span>], [<span class="n">100</span>, <span class="s">"cyan"</span>]])
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">80</span>, [:fill = grad1])
+
+    grad2 = svg.<span class="f">createLinearGradient</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">100</span>, [[<span class="n">0</span>, <span class="s">"red"</span>], [<span class="n">50</span>, <span class="s">"yellow"</span>], [<span class="n">100</span>, <span class="s">"orange"</span>]])
+    svg.<span class="f">addRect</span>(<span class="n">200</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">80</span>, [:fill = grad2])
+
+    grad3 = svg.<span class="f">createLinearGradient</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">100</span>, <span class="n">100</span>, [[<span class="n">0</span>, <span class="s">"purple"</span>], [<span class="n">100</span>, <span class="s">"pink"</span>]])
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">130</span>, <span class="n">150</span>, <span class="n">80</span>, [:fill = grad3])
+
+    grad4 = svg.<span class="f">createRadialGradient</span>(<span class="n">50</span>, <span class="n">50</span>, <span class="n">50</span>, [[<span class="n">0</span>, <span class="s">"white"</span>], [<span class="n">100</span>, <span class="s">"green"</span>]])
+    svg.<span class="f">addCircle</span>(<span class="n">320</span>, <span class="n">170</span>, <span class="n">60</span>, [:fill = grad4])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo4_gradients.svg"</span>)
+        ? <span class="s">"  Created: demo4_gradients.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo4_gradients.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 5: Patterns</span>
+    ? <span class="s">"Demo 5: Creating patterns..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    stripes  = svg.<span class="f">createStripePattern</span>(<span class="n">10</span>, <span class="s">"blue"</span>, <span class="s">"white"</span>, <span class="n">45</span>)
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">100</span>, [:fill = stripes])
+
+    dots = svg.<span class="f">createDotPattern</span>(<span class="n">15</span>, <span class="n">3</span>, <span class="s">"red"</span>, <span class="s">"white"</span>)
+    svg.<span class="f">addRect</span>(<span class="n">200</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">100</span>, [:fill = dots])
+
+    grid = svg.<span class="f">createGridPattern</span>(<span class="n">20</span>, <span class="n">1</span>, <span class="s">"#CCCCCC"</span>, <span class="s">"white"</span>)
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">150</span>, <span class="n">150</span>, <span class="n">100</span>, [:fill = grid])
+
+    hStripes = svg.<span class="f">createStripePattern</span>(<span class="n">8</span>, <span class="s">"green"</span>, <span class="s">"lightgreen"</span>, <span class="n">0</span>)
+    svg.<span class="f">addCircle</span>(<span class="n">320</span>, <span class="n">200</span>, <span class="n">60</span>, [:fill = hStripes])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo5_patterns.svg"</span>)
+        ? <span class="s">"  Created: demo5_patterns.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo5_patterns.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 6: Filters (Effects)</span>
+    ? <span class="s">"Demo 6: Creating filter effects..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">250</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    blur = svg.<span class="f">createBlurFilter</span>(<span class="n">3</span>)
+    svg.<span class="f">addRect</span>(<span class="n">20</span>,  <span class="n">20</span>, <span class="n">100</span>, <span class="n">60</span>, [:fill = <span class="s">"blue"</span>, :filter = blur])
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">60</span>, [:fill = <span class="s">"blue"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Blur vs Normal"</span>, <span class="n">20</span>, <span class="n">180</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"black"</span>])
+
+    shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="n">3</span>, <span class="s">"gray"</span>)
+    svg.<span class="f">addRect</span>(<span class="n">200</span>, <span class="n">20</span>, <span class="n">100</span>, <span class="n">60</span>, [:fill = <span class="s">"red"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Drop Shadow"</span>, <span class="n">200</span>, <span class="n">100</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"black"</span>])
+
+    glow = svg.<span class="f">createGlowFilter</span>(<span class="n">5</span>, <span class="s">"yellow"</span>)
+    svg.<span class="f">addCircle</span>(<span class="n">250</span>, <span class="n">180</span>, <span class="n">35</span>, [:fill = <span class="s">"orange"</span>, :filter = glow])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo6_filters.svg"</span>)
+        ? <span class="s">"  Created: demo6_filters.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo6_filters.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 7: Transformations</span>
+    ? <span class="s">"Demo 7: Creating transformations..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">250</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#F0F0F0"</span>)
+
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">60</span>, <span class="n">40</span>, [:fill = <span class="s">"blue"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Original"</span>, <span class="n">20</span>, <span class="n">80</span>, [:fontSize = <span class="n">10</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">60</span>, <span class="n">40</span>, [:fill = <span class="s">"red"</span>,    :translate = [<span class="n">100</span>, <span class="n">0</span>]])
+    svg.<span class="f">addText</span>(<span class="s">"Translated"</span>, <span class="n">120</span>, <span class="n">80</span>, [:fontSize = <span class="n">10</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addRect</span>(<span class="n">250</span>, <span class="n">50</span>, <span class="n">60</span>, <span class="n">40</span>, [:fill = <span class="s">"green"</span>,  :rotate = [<span class="n">30</span>, <span class="n">280</span>, <span class="n">70</span>]])
+    svg.<span class="f">addText</span>(<span class="s">"Rotated"</span>, <span class="n">250</span>, <span class="n">120</span>, [:fontSize = <span class="n">10</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addRect</span>(<span class="n">20</span>, <span class="n">150</span>, <span class="n">60</span>, <span class="n">40</span>, [:fill = <span class="s">"purple"</span>, :scale = <span class="n">1.5</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Scaled"</span>, <span class="n">20</span>, <span class="n">220</span>, [:fontSize = <span class="n">10</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addRect</span>(<span class="n">200</span>, <span class="n">150</span>, <span class="n">60</span>, <span class="n">40</span>, [:fill = <span class="s">"orange"</span>, :skewX = <span class="n">20</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Skewed"</span>, <span class="n">200</span>, <span class="n">210</span>, [:fontSize = <span class="n">10</span>, :fill = <span class="s">"black"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo7_transforms.svg"</span>)
+        ? <span class="s">"  Created: demo7_transforms.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo7_transforms.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 8: Groups</span>
+    ? <span class="s">"Demo 8: Creating groups..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">250</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">beginGroup</span>([:id = <span class="s">"button1"</span>])
+    svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">120</span>, <span class="n">40</span>, <span class="n">5</span>, [:fill = <span class="s">"#4472C4"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Click Me"</span>, <span class="n">80</span>, <span class="n">42</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"white"</span>])
+    svg.<span class="f">endGroup</span>()
+
+    shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="s">"#999"</span>)
+    svg.<span class="f">beginGroup</span>([:id = <span class="s">"card"</span>])
+    svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">80</span>, <span class="n">200</span>, <span class="n">100</span>, <span class="n">8</span>, [:fill = <span class="s">"white"</span>, :stroke = <span class="s">"#DDD"</span>, :strokeWidth = <span class="n">1</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Card Title"</span>,            <span class="n">35</span>, <span class="n">110</span>, [:fontSize = <span class="n">16</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+    svg.<span class="f">addMultilineText</span>([<span class="s">"This is a card"</span>, <span class="s">"with grouped elements."</span>], <span class="n">35</span>, <span class="n">135</span>, <span class="n">18</span>,
+        [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#666"</span>])
+    svg.<span class="f">endGroup</span>()
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo8_groups.svg"</span>)
+        ? <span class="s">"  Created: demo8_groups.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo8_groups.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 9: Paths</span>
+    ? <span class="s">"Demo 9: Creating custom paths..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">250</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addPath</span>(<span class="s">"M 80 30 C 80 10, 50 10, 50 30 C 50 50, 80 70, 80 90 C 80 70, 110 50, 110 30 C 110 10, 80 10, 80 30 Z"</span>,
+        [:fill = <span class="s">"red"</span>])
+
+    path = svg.<span class="f">createPath</span>()
+    path.<span class="f">moveTo</span>(<span class="n">150</span>, <span class="n">60</span>)
+    path.<span class="f">curveTo</span>(<span class="n">180</span>, <span class="n">20</span>, <span class="n">220</span>, <span class="n">100</span>, <span class="n">250</span>, <span class="n">60</span>)
+    path.<span class="f">curveTo</span>(<span class="n">280</span>, <span class="n">20</span>, <span class="n">320</span>, <span class="n">100</span>, <span class="n">350</span>, <span class="n">60</span>)
+    path.<span class="f">draw</span>([:stroke = <span class="s">"blue"</span>, :strokeWidth = <span class="n">3</span>, :fill = <span class="s">"none"</span>])
+
+    path2 = svg.<span class="f">createPath</span>()
+    path2.<span class="f">moveTo</span>(<span class="n">30</span>, <span class="n">130</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">100</span>, <span class="n">130</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">100</span>, <span class="n">110</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">140</span>, <span class="n">150</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">100</span>, <span class="n">190</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">100</span>, <span class="n">170</span>)
+    path2.<span class="f">lineTo</span>(<span class="n">30</span>, <span class="n">170</span>)
+    path2.<span class="f">closePath</span>()
+    path2.<span class="f">draw</span>([:fill = <span class="s">"green"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo9_paths.svg"</span>)
+        ? <span class="s">"  Created: demo9_paths.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo9_paths.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 10: Bar Chart</span>
+    ? <span class="s">"Demo 10: Creating bar chart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">350</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    data = [:labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>, <span class="s">"Jun"</span>], :values = [<span class="n">120</span>, <span class="n">180</span>, <span class="n">150</span>, <span class="n">220</span>, <span class="n">190</span>, <span class="n">250</span>]]
+    svg.<span class="f">addBarChart</span>(data, <span class="n">30</span>, <span class="n">30</span>, <span class="n">440</span>, <span class="n">280</span>, [:title = <span class="s">"Monthly Sales"</span>, :showValues = <span class="k">true</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo10_bar_chart.svg"</span>)
+        ? <span class="s">"  Created: demo10_bar_chart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo10_bar_chart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 11: Line Chart</span>
+    ? <span class="s">"Demo 11: Creating line chart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">350</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    data = [:labels = [<span class="s">"Mon"</span>, <span class="s">"Tue"</span>, <span class="s">"Wed"</span>, <span class="s">"Thu"</span>, <span class="s">"Fri"</span>, <span class="s">"Sat"</span>, <span class="s">"Sun"</span>], :values = [<span class="n">45</span>, <span class="n">62</span>, <span class="n">58</span>, <span class="n">78</span>, <span class="n">85</span>, <span class="n">72</span>, <span class="n">90</span>]]
+    svg.<span class="f">addLineChart</span>(data, <span class="n">30</span>, <span class="n">30</span>, <span class="n">440</span>, <span class="n">280</span>, [:title = <span class="s">"Weekly Visitors"</span>, :color = <span class="s">"#E91E63"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo11_line_chart.svg"</span>)
+        ? <span class="s">"  Created: demo11_line_chart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo11_line_chart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 12: Pie Chart</span>
+    ? <span class="s">"Demo 12: Creating pie chart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">350</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    data = [:labels = [<span class="s">"Desktop"</span>, <span class="s">"Mobile"</span>, <span class="s">"Tablet"</span>, <span class="s">"Other"</span>], :values = [<span class="n">55</span>, <span class="n">30</span>, <span class="n">10</span>, <span class="n">5</span>]]
+    svg.<span class="f">addPieChart</span>(data, <span class="n">180</span>, <span class="n">180</span>, <span class="n">120</span>, [:title = <span class="s">"Device Usage"</span>, :showLegend = <span class="k">true</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo12_pie_chart.svg"</span>)
+        ? <span class="s">"  Created: demo12_pie_chart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo12_pie_chart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 13: Donut Chart</span>
+    ? <span class="s">"Demo 13: Creating donut chart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    data = [:labels = [<span class="s">"Complete"</span>, <span class="s">"In Progress"</span>, <span class="s">"Pending"</span>], :values = [<span class="n">65</span>, <span class="n">25</span>, <span class="n">10</span>]]
+    svg.<span class="f">addDonutChart</span>(data, <span class="n">200</span>, <span class="n">150</span>, <span class="n">100</span>, <span class="n">50</span>,
+        [:centerText = <span class="s">"65%"</span>, :colors = [<span class="s">"#2E7D32"</span>, <span class="s">"#FFC107"</span>, <span class="s">"#757575"</span>]])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo13_donut_chart.svg"</span>)
+        ? <span class="s">"  Created: demo13_donut_chart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo13_donut_chart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 14: Flowchart</span>
+    ? <span class="s">"Demo 14: Creating flowchart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">350</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Start"</span>,      <span class="n">150</span>, <span class="n">20</span>,  <span class="n">100</span>, <span class="n">40</span>, [:type = <span class="s">"rounded"</span>,      :fill = <span class="s">"#4CAF50"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Input Data"</span>, <span class="n">150</span>, <span class="n">90</span>,  <span class="n">100</span>, <span class="n">40</span>, [:type = <span class="s">"parallelogram"</span>, :fill = <span class="s">"#2196F3"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Valid?"</span>,     <span class="n">150</span>, <span class="n">160</span>, <span class="n">100</span>, <span class="n">60</span>, [:type = <span class="s">"diamond"</span>,       :fill = <span class="s">"#FF9800"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Process"</span>,    <span class="n">30</span>,  <span class="n">260</span>, <span class="n">100</span>, <span class="n">40</span>, [:type = <span class="s">"rect"</span>,          :fill = <span class="s">"#9C27B0"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Error"</span>,      <span class="n">270</span>, <span class="n">260</span>, <span class="n">100</span>, <span class="n">40</span>, [:type = <span class="s">"rect"</span>,          :fill = <span class="s">"#F44336"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"End"</span>,        <span class="n">150</span>, <span class="n">320</span>, <span class="n">100</span>, <span class="n">40</span>, [:type = <span class="s">"rounded"</span>,       :fill = <span class="s">"#607D8B"</span>])
+
+    svg.<span class="f">addConnector</span>(<span class="n">200</span>, <span class="n">60</span>,  <span class="n">200</span>, <span class="n">90</span>,  [:arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">200</span>, <span class="n">130</span>, <span class="n">200</span>, <span class="n">160</span>, [:arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">150</span>, <span class="n">190</span>, <span class="n">80</span>,  <span class="n">260</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">250</span>, <span class="n">190</span>, <span class="n">320</span>, <span class="n">260</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">80</span>,  <span class="n">300</span>, <span class="n">150</span>, <span class="n">340</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+
+    svg.<span class="f">addText</span>(<span class="s">"Yes"</span>, <span class="n">90</span>,  <span class="n">230</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"#666"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"No"</span>,  <span class="n">270</span>, <span class="n">230</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"#666"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo14_flowchart.svg"</span>)
+        ? <span class="s">"  Created: demo14_flowchart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo14_flowchart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 15: Org Chart</span>
+    ? <span class="s">"Demo 15: Creating org chart..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">300</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addOrgChartBox</span>(<span class="s">"John Smith"</span>,   <span class="s">"CEO"</span>,          <span class="n">180</span>, <span class="n">20</span>,  <span class="n">140</span>, <span class="n">50</span>, [:fill = <span class="s">"#1565C0"</span>])
+    svg.<span class="f">addOrgChartBox</span>(<span class="s">"Alice Brown"</span>,  <span class="s">"VP Engineering"</span>, <span class="n">30</span>, <span class="n">100</span>, <span class="n">140</span>, <span class="n">50</span>, [:fill = <span class="s">"#2E7D32"</span>])
+    svg.<span class="f">addOrgChartBox</span>(<span class="s">"Bob Wilson"</span>,   <span class="s">"VP Sales"</span>,     <span class="n">180</span>, <span class="n">100</span>, <span class="n">140</span>, <span class="n">50</span>, [:fill = <span class="s">"#C62828"</span>])
+    svg.<span class="f">addOrgChartBox</span>(<span class="s">"Carol Davis"</span>,  <span class="s">"VP Marketing"</span>, <span class="n">330</span>, <span class="n">100</span>, <span class="n">140</span>, <span class="n">50</span>, [:fill = <span class="s">"#7B1FA2"</span>])
+
+    svg.<span class="f">addLine</span>(<span class="n">250</span>, <span class="n">70</span>,  <span class="n">250</span>, <span class="n">85</span>,  [:stroke = <span class="s">"#999"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">100</span>, <span class="n">85</span>,  <span class="n">400</span>, <span class="n">85</span>,  [:stroke = <span class="s">"#999"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">100</span>, <span class="n">85</span>,  <span class="n">100</span>, <span class="n">100</span>, [:stroke = <span class="s">"#999"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">250</span>, <span class="n">85</span>,  <span class="n">250</span>, <span class="n">100</span>, [:stroke = <span class="s">"#999"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">85</span>,  <span class="n">400</span>, <span class="n">100</span>, [:stroke = <span class="s">"#999"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo15_org_chart.svg"</span>)
+        ? <span class="s">"  Created: demo15_org_chart.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo15_org_chart.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 16: Icons</span>
+    ? <span class="s">"Demo 16: Creating icons..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">350</span>, <span class="n">150</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    svg.<span class="f">addCheckmark</span>(<span class="n">20</span>,  <span class="n">20</span>, <span class="n">50</span>, [:color = <span class="s">"green"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Success"</span>, <span class="n">20</span>, <span class="n">90</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addCross</span>(<span class="n">90</span>, <span class="n">20</span>, <span class="n">50</span>, [:color = <span class="s">"red"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Error"</span>, <span class="n">95</span>, <span class="n">90</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addPlus</span>(<span class="n">160</span>, <span class="n">20</span>, <span class="n">50</span>, [:color = <span class="s">"blue"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Add"</span>, <span class="n">170</span>, <span class="n">90</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addMinus</span>(<span class="n">230</span>, <span class="n">20</span>, <span class="n">50</span>, [:color = <span class="s">"orange"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Remove"</span>, <span class="n">225</span>, <span class="n">90</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addStar</span>(<span class="n">320</span>, <span class="n">45</span>, <span class="n">30</span>, <span class="n">15</span>, <span class="n">5</span>, [:fill = <span class="s">"gold"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Star"</span>, <span class="n">305</span>, <span class="n">90</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addArrowIcon</span>(<span class="n">20</span>,  <span class="n">100</span>, <span class="n">35</span>, <span class="s">"right"</span>, [:color = <span class="s">"#333"</span>])
+    svg.<span class="f">addArrowIcon</span>(<span class="n">70</span>,  <span class="n">100</span>, <span class="n">35</span>, <span class="s">"left"</span>,  [:color = <span class="s">"#333"</span>])
+    svg.<span class="f">addArrowIcon</span>(<span class="n">120</span>, <span class="n">100</span>, <span class="n">35</span>, <span class="s">"up"</span>,    [:color = <span class="s">"#333"</span>])
+    svg.<span class="f">addArrowIcon</span>(<span class="n">170</span>, <span class="n">100</span>, <span class="n">35</span>, <span class="s">"down"</span>,  [:color = <span class="s">"#333"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo16_icons.svg"</span>)
+        ? <span class="s">"  Created: demo16_icons.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo16_icons.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 17: Markers</span>
+    ? <span class="s">"Demo 17: Creating markers..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">200</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+    arrowMarker = svg.<span class="f">createArrowMarker</span>(<span class="n">8</span>, <span class="s">"blue"</span>)
+    dotMarker   = svg.<span class="f">createDotMarker</span>(<span class="n">6</span>, <span class="s">"red"</span>)
+
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">40</span>, <span class="n">180</span>, <span class="n">40</span>, [:stroke = <span class="s">"blue"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>, :markerEnd = arrowMarker])
+    svg.<span class="f">addText</span>(<span class="s">"Arrow End"</span>, <span class="n">200</span>, <span class="n">45</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">80</span>, <span class="n">180</span>, <span class="n">80</span>,
+        [:stroke = <span class="s">"blue"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>,
+         :markerStart = arrowMarker, :markerEnd = arrowMarker])
+    svg.<span class="f">addText</span>(<span class="s">"Both Ends"</span>, <span class="n">200</span>, <span class="n">85</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    svg.<span class="f">addLine</span>(<span class="n">20</span>, <span class="n">120</span>, <span class="n">180</span>, <span class="n">120</span>,
+        [:stroke = <span class="s">"red"</span>, :strokeWidth = <span class="n">2</span>, :fill = <span class="s">"none"</span>,
+         :markerStart = dotMarker, :markerEnd = dotMarker])
+    svg.<span class="f">addText</span>(<span class="s">"Dot Markers"</span>, <span class="n">200</span>, <span class="n">125</span>, [:fontSize = <span class="n">11</span>, :fill = <span class="s">"black"</span>])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo17_markers.svg"</span>)
+        ? <span class="s">"  Created: demo17_markers.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo17_markers.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 18: Dashboard</span>
+    ? <span class="s">"Demo 18: Creating dashboard..."</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">600</span>, <span class="n">400</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#F5F5F5"</span>)
+
+    svg.<span class="f">addRect</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">600</span>, <span class="n">50</span>, [:fill = <span class="s">"#1565C0"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"Analytics Dashboard"</span>, <span class="n">20</span>, <span class="n">32</span>,
+        [:fontSize = <span class="n">20</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"white"</span>])
+
+    shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="s">"#CCC"</span>)
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">70</span>, <span class="n">170</span>, <span class="n">80</span>, <span class="n">6</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Users"</span>,  <span class="n">35</span>, <span class="n">95</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#1565C0"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"24,521"</span>, <span class="n">35</span>, <span class="n">125</span>, [:fontSize = <span class="n">22</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"+12%"</span>,  <span class="n">120</span>, <span class="n">125</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#4CAF50"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">210</span>, <span class="n">70</span>, <span class="n">170</span>, <span class="n">80</span>, <span class="n">6</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Revenue"</span>, <span class="n">225</span>, <span class="n">95</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#E65100"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"$89,430"</span>, <span class="n">225</span>, <span class="n">125</span>, [:fontSize = <span class="n">22</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">400</span>, <span class="n">70</span>, <span class="n">180</span>, <span class="n">80</span>, <span class="n">6</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Orders"</span>, <span class="n">415</span>, <span class="n">95</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#7B1FA2"</span>])
+    svg.<span class="f">addText</span>(<span class="s">"1,247"</span>,  <span class="n">415</span>, <span class="n">125</span>, [:fontSize = <span class="n">22</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">170</span>, <span class="n">350</span>, <span class="n">210</span>, <span class="n">6</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Monthly Sales"</span>, <span class="n">35</span>, <span class="n">195</span>, [:fontSize = <span class="n">14</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+    chartData = [:labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>], :values = [<span class="n">42</span>, <span class="n">58</span>, <span class="n">49</span>, <span class="n">72</span>, <span class="n">65</span>]]
+    svg.<span class="f">addBarChart</span>(chartData, <span class="n">25</span>, <span class="n">200</span>, <span class="n">340</span>, <span class="n">170</span>, [:colors = [<span class="s">"#42A5F5"</span>]])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">390</span>, <span class="n">170</span>, <span class="n">190</span>, <span class="n">210</span>, <span class="n">6</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+    svg.<span class="f">addText</span>(<span class="s">"Traffic"</span>, <span class="n">405</span>, <span class="n">195</span>, [:fontSize = <span class="n">14</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+    pieData = [:labels = [<span class="s">"Organic"</span>, <span class="s">"Direct"</span>, <span class="s">"Social"</span>], :values = [<span class="n">50</span>, <span class="n">30</span>, <span class="n">20</span>]]
+    svg.<span class="f">addPieChart</span>(pieData, <span class="n">485</span>, <span class="n">295</span>, <span class="n">60</span>, [:colors = [<span class="s">"#4CAF50"</span>, <span class="s">"#2196F3"</span>, <span class="s">"#E91E63"</span>]])
+
+    <span class="k">if</span> svg.<span class="f">save</span>(<span class="s">"demo18_dashboard.svg"</span>)
+        ? <span class="s">"  Created: demo18_dashboard.svg"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo18_dashboard.svg"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># Demo 19: Quick Function</span>
+    ? <span class="s">"Demo 19: Using quick SVG function..."</span>
+    elements = [
+        [<span class="s">"rect"</span>,   <span class="n">10</span>,  <span class="n">10</span>, <span class="n">80</span>, <span class="n">50</span>, [:fill = <span class="s">"blue"</span>]],
+        [<span class="s">"circle"</span>, <span class="n">150</span>, <span class="n">35</span>, <span class="n">30</span>,     [:fill = <span class="s">"red"</span>]],
+        [<span class="s">"line"</span>,   <span class="n">200</span>, <span class="n">20</span>, <span class="n">280</span>, <span class="n">60</span>, [:stroke = <span class="s">"green"</span>, :strokeWidth = <span class="n">3</span>]],
+        [<span class="s">"text"</span>,   <span class="s">"Quick SVG!"</span>, <span class="n">10</span>, <span class="n">90</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"purple"</span>]]
+    ]
+    quickSVG(<span class="s">"demo19_quick.svg"</span>, <span class="n">300</span>, <span class="n">110</span>, elements)
+    ? <span class="s">"  Created: demo19_quick.svg"</span>
+
+    ? <span class="s">""</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   All demos completed!"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Created files:"</span>
+    ? <span class="s">"  1.  demo1_shapes.svg      - Basic shapes"</span>
+    ? <span class="s">"  2.  demo2_lines.svg       - Lines and strokes"</span>
+    ? <span class="s">"  3.  demo3_text.svg        - Text elements"</span>
+    ? <span class="s">"  4.  demo4_gradients.svg   - Gradients"</span>
+    ? <span class="s">"  5.  demo5_patterns.svg    - Patterns"</span>
+    ? <span class="s">"  6.  demo6_filters.svg     - Filter effects"</span>
+    ? <span class="s">"  7.  demo7_transforms.svg  - Transformations"</span>
+    ? <span class="s">"  8.  demo8_groups.svg      - Groups"</span>
+    ? <span class="s">"  9.  demo9_paths.svg       - Custom paths"</span>
+    ? <span class="s">"  10. demo10_bar_chart.svg  - Bar chart"</span>
+    ? <span class="s">"  11. demo11_line_chart.svg - Line chart"</span>
+    ? <span class="s">"  12. demo12_pie_chart.svg  - Pie chart"</span>
+    ? <span class="s">"  13. demo13_donut_chart.svg - Donut chart"</span>
+    ? <span class="s">"  14. demo14_flowchart.svg  - Flowchart"</span>
+    ? <span class="s">"  15. demo15_org_chart.svg  - Org chart"</span>
+    ? <span class="s">"  16. demo16_icons.svg      - Icons"</span>
+    ? <span class="s">"  17. demo17_markers.svg    - Markers"</span>
+    ? <span class="s">"  18. demo18_dashboard.svg  - Dashboard"</span>
+    ? <span class="s">"  19. demo19_quick.svg      - Quick function"</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Open these files in any web browser."</span></code></pre></div></details>
+<h3 id="svglogoring">svg_logo.ring<a class="anchor" href="#svglogoring">#</a></h3>
+<details class="src"><summary>samples/UsingSVGLib/svg_logo.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSVGLib/svg_logo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">200</span>, <span class="n">200</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+grad = svg.<span class="f">createRadialGradient</span>(<span class="n">100</span>, <span class="n">30</span>, <span class="n">100</span>, [
+    [<span class="n">0</span>,   <span class="s">"#4FC3F7"</span>],
+    [<span class="n">100</span>, <span class="s">"#0288D1"</span>]
+])
+svg.<span class="f">addCircle</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>, [:fill = grad])
+svg.<span class="f">addTextCentered</span>(<span class="s">"Ring"</span>, <span class="n">100</span>, <span class="n">115</span>, [:fill = <span class="s">"white"</span>, :fontSize = <span class="n">72</span>, :fontWeight = <span class="s">"bold"</span>])
+
+svg.<span class="f">save</span>(<span class="s">"logo.svg"</span>)</code></pre></div></details>
+<h3 id="svginforing">svg_info.ring<a class="anchor" href="#svginforing">#</a></h3>
+<details class="src"><summary>samples/UsingSVGLib/svg_info.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSVGLib/svg_info.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"#F5F5F5"</span>)
+
+svg.<span class="f">addText</span>(<span class="s">"Q4 Results"</span>, <span class="n">20</span>, <span class="n">30</span>, [:fontSize = <span class="n">20</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="s">"#CCC"</span>)
+
+svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">50</span>, <span class="n">110</span>, <span class="n">70</span>, <span class="n">5</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+svg.<span class="f">addText</span>(<span class="s">"Revenue"</span>, <span class="n">35</span>, <span class="n">75</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#1565C0"</span>])
+svg.<span class="f">addText</span>(<span class="s">"$1.2M"</span>,   <span class="n">35</span>, <span class="n">100</span>, [:fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+svg.<span class="f">addRoundedRect</span>(<span class="n">145</span>, <span class="n">50</span>, <span class="n">110</span>, <span class="n">70</span>, <span class="n">5</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+svg.<span class="f">addText</span>(<span class="s">"Growth"</span>, <span class="n">160</span>, <span class="n">75</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#2E7D32"</span>])
+svg.<span class="f">addText</span>(<span class="s">"+24%"</span>,   <span class="n">160</span>, <span class="n">100</span>, [:fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+data = [:labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>], :values = [<span class="n">30</span>, <span class="n">45</span>, <span class="n">60</span>]]
+svg.<span class="f">addBarChart</span>(data, <span class="n">20</span>, <span class="n">140</span>, <span class="n">360</span>, <span class="n">140</span>, [:title = <span class="s">"Monthly Trend"</span>])
+
+svg.<span class="f">save</span>(<span class="s">"infographic.svg"</span>)</code></pre></div></details>
+<h3 id="svgprocessring">svg_process.ring<a class="anchor" href="#svgprocessring">#</a></h3>
+<details class="src"><summary>samples/UsingSVGLib/svg_process.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSVGLib/svg_process.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">150</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+colors = [<span class="s">"#4CAF50"</span>, <span class="s">"#2196F3"</span>, <span class="s">"#FF9800"</span>, <span class="s">"#9C27B0"</span>]
+labels = [<span class="s">"Start"</span>, <span class="s">"Process"</span>, <span class="s">"Review"</span>, <span class="s">"Complete"</span>]
+
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">4</span>
+    x = <span class="n">20</span> + (i-<span class="n">1</span>) * <span class="n">120</span>
+    svg.<span class="f">addFlowchartBox</span>(labels[i], x, <span class="n">50</span>, <span class="n">90</span>, <span class="n">50</span>, [
+        :type = <span class="s">"rounded"</span>,
+        :fill = colors[i]
+    ])
+
+    <span class="k">if</span> i &lt; <span class="n">4</span>
+        svg.<span class="f">addConnector</span>(x + <span class="n">90</span>, <span class="n">75</span>, x + <span class="n">120</span>, <span class="n">75</span>, [:arrow = <span class="k">true</span>])
+    <span class="k">ok</span>
+<span class="k">next</span>
+
+svg.<span class="f">save</span>(<span class="s">"process.svg"</span>)</code></pre></div></details>
+<h3 id="svgdiagramsring">svg_diagrams.ring<a class="anchor" href="#svgdiagramsring">#</a></h3>
+<details class="src"><summary>samples/UsingSVGLib/svg_diagrams.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSVGLib/svg_diagrams.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	This sample is shared by Azzeddine Remmal in Ring Group
+*/</span>
+<span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+    ? <span class="s">"Generating Diagrams..."</span>
+    generate_architecture_diagram()
+    generate_flow_diagram()
+    generate_classes_diagram()
+    generate_routing_diagram()
+    ? <span class="s">"Done!"</span>
+
+<span class="k">func</span> <span class="f">generate_architecture_diagram</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">900</span>, <span class="n">550</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#ffffff"</span>)
+
+    <span class="c"># Title</span>
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Ring MCP SDK Architecture"</span>, <span class="n">450</span>, <span class="n">40</span>, [:fontSize = <span class="n">24</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#2c3e50"</span>])
+
+    <span class="c"># Client Side</span>
+    svg.<span class="f">addRoundedRect</span>(<span class="n">50</span>, <span class="n">80</span>, <span class="n">350</span>, <span class="n">400</span>, <span class="n">15</span>, [:fill = <span class="s">"#ecf0f1"</span>, :stroke = <span class="s">"#bdc3c7"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCP Client"</span>, <span class="n">225</span>, <span class="n">110</span>, [:fontSize = <span class="n">20</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#2980b9"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">80</span>, <span class="n">140</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#3498db"</span>, :stroke = <span class="s">"#2980b9"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Client API"</span>, <span class="n">225</span>, <span class="n">175</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">80</span>, <span class="n">240</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#2ecc71"</span>, :stroke = <span class="s">"#27ae60"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Protocol Engine (Router)"</span>, <span class="n">225</span>, <span class="n">275</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">80</span>, <span class="n">340</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#e67e22"</span>, :stroke = <span class="s">"#d35400"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Client Transports"</span>, <span class="n">225</span>, <span class="n">365</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"(Stdio, HTTP)"</span>, <span class="n">225</span>, <span class="n">385</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Server Side</span>
+    svg.<span class="f">addRoundedRect</span>(<span class="n">500</span>, <span class="n">80</span>, <span class="n">350</span>, <span class="n">400</span>, <span class="n">15</span>, [:fill = <span class="s">"#ecf0f1"</span>, :stroke = <span class="s">"#bdc3c7"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCP Server"</span>, <span class="n">675</span>, <span class="n">110</span>, [:fontSize = <span class="n">20</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#8e44ad"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">530</span>, <span class="n">140</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#9b59b6"</span>, :stroke = <span class="s">"#8e44ad"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Server API (Tools, Resources, Prompts)"</span>, <span class="n">675</span>, <span class="n">175</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">530</span>, <span class="n">240</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#2ecc71"</span>, :stroke = <span class="s">"#27ae60"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Protocol Engine (Router)"</span>, <span class="n">675</span>, <span class="n">275</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">530</span>, <span class="n">340</span>, <span class="n">290</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#e67e22"</span>, :stroke = <span class="s">"#d35400"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Server Transports"</span>, <span class="n">675</span>, <span class="n">365</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"(Stdio, HTTP, SSE, Stream)"</span>, <span class="n">675</span>, <span class="n">385</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Arrows inside Client</span>
+    svg.<span class="f">addLine</span>(<span class="n">225</span>, <span class="n">200</span>, <span class="n">225</span>, <span class="n">240</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addLine</span>(<span class="n">225</span>, <span class="n">300</span>, <span class="n">225</span>, <span class="n">340</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>])
+
+    <span class="c"># Arrows inside Server</span>
+    svg.<span class="f">addLine</span>(<span class="n">675</span>, <span class="n">200</span>, <span class="n">675</span>, <span class="n">240</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>])
+    svg.<span class="f">addLine</span>(<span class="n">675</span>, <span class="n">300</span>, <span class="n">675</span>, <span class="n">340</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>])
+
+    <span class="c"># Communication lines</span>
+    arrow = svg.<span class="f">createArrowMarker</span>(<span class="n">10</span>, <span class="s">"#e74c3c"</span>)
+    svg.<span class="f">addLine</span>(<span class="n">370</span>, <span class="n">370</span>, <span class="n">530</span>, <span class="n">370</span>, [:stroke = <span class="s">"#e74c3c"</span>, :strokeWidth = <span class="n">3</span>, :markerEnd = arrow, :strokeDash = <span class="s">"5,5"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"JSON-RPC Messages"</span>, <span class="n">450</span>, <span class="n">360</span>, [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#c0392b"</span>])
+
+    svg.<span class="f">save</span>(<span class="s">"mcp_architecture.svg"</span>)
+    ? <span class="s">"- mcp_architecture.svg created successfully!"</span>
+
+<span class="k">func</span> <span class="f">generate_flow_diagram</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">800</span>, <span class="n">500</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#ffffff"</span>)
+
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Ring MCP Message Flow"</span>, <span class="n">400</span>, <span class="n">40</span>, [:fontSize = <span class="n">24</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#2c3e50"</span>])
+
+    <span class="c"># Entities</span>
+    colors = [<span class="s">"#3498db"</span>, <span class="s">"#9b59b6"</span>]
+    svg.<span class="f">addRoundedRect</span>(<span class="n">100</span>, <span class="n">80</span>, <span class="n">200</span>, <span class="n">50</span>, <span class="n">8</span>, [:fill = colors[<span class="n">1</span>]])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Client Transport"</span>, <span class="n">200</span>, <span class="n">110</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+    
+    svg.<span class="f">addRoundedRect</span>(<span class="n">500</span>, <span class="n">80</span>, <span class="n">200</span>, <span class="n">50</span>, <span class="n">8</span>, [:fill = colors[<span class="n">2</span>]])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Server Transport"</span>, <span class="n">600</span>, <span class="n">110</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Lifelines</span>
+    svg.<span class="f">addLine</span>(<span class="n">200</span>, <span class="n">130</span>, <span class="n">200</span>, <span class="n">450</span>, [:stroke = <span class="s">"#bdc3c7"</span>, :strokeWidth = <span class="n">2</span>, :strokeDash = <span class="s">"5,5"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">600</span>, <span class="n">130</span>, <span class="n">600</span>, <span class="n">450</span>, [:stroke = <span class="s">"#bdc3c7"</span>, :strokeWidth = <span class="n">2</span>, :strokeDash = <span class="s">"5,5"</span>])
+
+    <span class="c"># Messages</span>
+    arrowRight = svg.<span class="f">createArrowMarker</span>(<span class="n">8</span>, <span class="s">"#2ecc71"</span>)
+    arrowLeft = svg.<span class="f">createArrowMarker</span>(<span class="n">8</span>, <span class="s">"#e74c3c"</span>)
+
+    <span class="c"># 1. Initialize</span>
+    y = <span class="n">180</span>
+    svg.<span class="f">addLine</span>(<span class="n">200</span>, y, <span class="n">600</span>, y, [:stroke = <span class="s">"#2ecc71"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowRight])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Request: initialize"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#27ae60"</span>])
+
+    <span class="c"># 1. Initialize Response</span>
+    y += <span class="n">50</span>
+    svg.<span class="f">addLine</span>(<span class="n">600</span>, y, <span class="n">200</span>, y, [:stroke = <span class="s">"#e74c3c"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowLeft])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Response: capabilities &amp; info"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#c0392b"</span>])
+
+    <span class="c"># 2. tools/list</span>
+    y += <span class="n">70</span>
+    svg.<span class="f">addLine</span>(<span class="n">200</span>, y, <span class="n">600</span>, y, [:stroke = <span class="s">"#2ecc71"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowRight])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Request: tools/list"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#27ae60"</span>])
+
+    <span class="c"># 2. tools/list Response</span>
+    y += <span class="n">50</span>
+    svg.<span class="f">addLine</span>(<span class="n">600</span>, y, <span class="n">200</span>, y, [:stroke = <span class="s">"#e74c3c"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowLeft])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Response: [Tool1, Tool2]"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#c0392b"</span>])
+    
+    <span class="c"># 3. tools/call</span>
+    y += <span class="n">70</span>
+    svg.<span class="f">addLine</span>(<span class="n">200</span>, y, <span class="n">600</span>, y, [:stroke = <span class="s">"#2ecc71"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowRight])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Request: tools/call (Tool1)"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#27ae60"</span>])
+
+    <span class="c"># 3. tools/call Response</span>
+    y += <span class="n">50</span>
+    svg.<span class="f">addLine</span>(<span class="n">600</span>, y, <span class="n">200</span>, y, [:stroke = <span class="s">"#e74c3c"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrowLeft])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Response: Result Content"</span>, <span class="n">400</span>, y - <span class="n">10</span>, [:fontSize = <span class="n">14</span>, :fill = <span class="s">"#c0392b"</span>])
+
+    svg.<span class="f">save</span>(<span class="s">"mcp_flow.svg"</span>)
+    ? <span class="s">"- mcp_flow.svg created successfully!"</span>
+
+<span class="k">func</span> <span class="f">generate_classes_diagram</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">800</span>, <span class="n">600</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#ffffff"</span>)
+
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Ring MCP SDK Class Diagram"</span>, <span class="n">400</span>, <span class="n">40</span>, [:fontSize = <span class="n">24</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#2c3e50"</span>])
+
+    <span class="c"># Core</span>
+    svg.<span class="f">addRoundedRect</span>(<span class="n">300</span>, <span class="n">100</span>, <span class="n">200</span>, <span class="n">80</span>, <span class="n">8</span>, [:fill = <span class="s">"#34495e"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCPServer"</span>, <span class="n">400</span>, <span class="n">145</span>, [:fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Engine</span>
+    svg.<span class="f">addRoundedRect</span>(<span class="n">100</span>, <span class="n">250</span>, <span class="n">180</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#27ae60"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MessageRouter"</span>, <span class="n">190</span>, <span class="n">285</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">310</span>, <span class="n">250</span>, <span class="n">180</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#16a085"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"SessionManager"</span>, <span class="n">400</span>, <span class="n">285</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">520</span>, <span class="n">250</span>, <span class="n">180</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#d35400"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"Transport"</span>, <span class="n">610</span>, <span class="n">285</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Server Components</span>
+    svg.<span class="f">addRoundedRect</span>(<span class="n">150</span>, <span class="n">450</span>, <span class="n">140</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#8e44ad"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCPTool"</span>, <span class="n">220</span>, <span class="n">485</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">330</span>, <span class="n">450</span>, <span class="n">140</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#9b59b6"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCPResource"</span>, <span class="n">400</span>, <span class="n">485</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    svg.<span class="f">addRoundedRect</span>(<span class="n">510</span>, <span class="n">450</span>, <span class="n">140</span>, <span class="n">60</span>, <span class="n">8</span>, [:fill = <span class="s">"#2980b9"</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCPPrompt"</span>, <span class="n">580</span>, <span class="n">485</span>, [:fontSize = <span class="n">16</span>, :fill = <span class="s">"white"</span>])
+
+    <span class="c"># Connections</span>
+    arrow = svg.<span class="f">createArrowMarker</span>(<span class="n">8</span>, <span class="s">"#7f8c8d"</span>)
+    
+    <span class="c"># Core to Engine/Transport</span>
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">190</span>, <span class="n">250</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow])
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">400</span>, <span class="n">250</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow])
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">610</span>, <span class="n">250</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow])
+
+    <span class="c"># Core to Components</span>
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">220</span>, <span class="n">450</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow, :strokeDash = <span class="s">"4,4"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">400</span>, <span class="n">450</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow, :strokeDash = <span class="s">"4,4"</span>])
+    svg.<span class="f">addLine</span>(<span class="n">400</span>, <span class="n">180</span>, <span class="n">580</span>, <span class="n">450</span>, [:stroke = <span class="s">"#7f8c8d"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow, :strokeDash = <span class="s">"4,4"</span>])
+
+    svg.<span class="f">save</span>(<span class="s">"mcp_classes.svg"</span>)
+    ? <span class="s">"- mcp_classes.svg created successfully!"</span>
+
+<span class="k">func</span> <span class="f">generate_routing_diagram</span>
+    svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">800</span>, <span class="n">600</span>)
+    svg.<span class="f">setBackground</span>(<span class="s">"#ffffff"</span>)
+
+    svg.<span class="f">addTextCentered</span>(<span class="s">"MCP Request Routing Flow"</span>, <span class="n">400</span>, <span class="n">40</span>, [:fontSize = <span class="n">24</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#2c3e50"</span>])
+
+    <span class="c"># Nodes</span>
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Incoming JSON"</span>, <span class="n">320</span>, <span class="n">80</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rounded"</span>, :fill = <span class="s">"#3498db"</span>, :textColor = <span class="s">"white"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Parse JSON"</span>, <span class="n">320</span>, <span class="n">180</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rect"</span>, :fill = <span class="s">"#2ecc71"</span>, :textColor = <span class="s">"white"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Method Type?"</span>, <span class="n">320</span>, <span class="n">280</span>, <span class="n">160</span>, <span class="n">80</span>, [:type = <span class="s">"diamond"</span>, :fill = <span class="s">"#f1c40f"</span>, :textColor = <span class="s">"#333"</span>])
+    
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Tool Handler"</span>, <span class="n">100</span>, <span class="n">420</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rect"</span>, :fill = <span class="s">"#9b59b6"</span>, :textColor = <span class="s">"white"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Resource Handler"</span>, <span class="n">320</span>, <span class="n">420</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rect"</span>, :fill = <span class="s">"#e67e22"</span>, :textColor = <span class="s">"white"</span>])
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Prompt Handler"</span>, <span class="n">540</span>, <span class="n">420</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rect"</span>, :fill = <span class="s">"#e74c3c"</span>, :textColor = <span class="s">"white"</span>])
+
+    svg.<span class="f">addFlowchartBox</span>(<span class="s">"Send Response"</span>, <span class="n">320</span>, <span class="n">520</span>, <span class="n">160</span>, <span class="n">50</span>, [:type = <span class="s">"rounded"</span>, :fill = <span class="s">"#34495e"</span>, :textColor = <span class="s">"white"</span>])
+
+    <span class="c"># Connectors</span>
+    svg.<span class="f">addConnector</span>(<span class="n">400</span>, <span class="n">130</span>, <span class="n">400</span>, <span class="n">180</span>, [:arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">400</span>, <span class="n">230</span>, <span class="n">400</span>, <span class="n">280</span>, [:arrow = <span class="k">true</span>])
+
+    <span class="c"># From Diamond to Handlers</span>
+    svg.<span class="f">addConnector</span>(<span class="n">320</span>, <span class="n">320</span>, <span class="n">180</span>, <span class="n">420</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">400</span>, <span class="n">360</span>, <span class="n">400</span>, <span class="n">420</span>, [:arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">480</span>, <span class="n">320</span>, <span class="n">620</span>, <span class="n">420</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+
+    <span class="c"># Text for branches</span>
+    svg.<span class="f">addTextCentered</span>(<span class="s">"tools/*"</span>, <span class="n">220</span>, <span class="n">350</span>, [:fontSize = <span class="n">12</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"resources/*"</span>, <span class="n">440</span>, <span class="n">380</span>, [:fontSize = <span class="n">12</span>])
+    svg.<span class="f">addTextCentered</span>(<span class="s">"prompts/*"</span>, <span class="n">580</span>, <span class="n">350</span>, [:fontSize = <span class="n">12</span>])
+
+    <span class="c"># From Handlers to End</span>
+    svg.<span class="f">addConnector</span>(<span class="n">180</span>, <span class="n">470</span>, <span class="n">400</span>, <span class="n">520</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">400</span>, <span class="n">470</span>, <span class="n">400</span>, <span class="n">520</span>, [:arrow = <span class="k">true</span>])
+    svg.<span class="f">addConnector</span>(<span class="n">620</span>, <span class="n">470</span>, <span class="n">400</span>, <span class="n">520</span>, [:type = <span class="s">"elbow"</span>, :arrow = <span class="k">true</span>])
+
+    svg.<span class="f">save</span>(<span class="s">"mcp_routing_flow.svg"</span>)
+    ? <span class="s">"- mcp_routing_flow.svg created successfully!"</span></code></pre></div></details>
+<div class="pager"><a href="examples.html"><small>Previous</small>Complete examples</a><a class="next" href="tips.html"><small>Next</small>Migration, tips and troubleshooting</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

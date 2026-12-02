@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete examples · SVGLib</title>
+<meta name="description" content="A logo, an infographic and a process diagram.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html" class="cur">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Complete examples</h1><p class="lead">A logo, an infographic and a process diagram.</p>
+<h2 id="logo-design">Logo Design<a class="anchor" href="#logo-design">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">200</span>, <span class="n">200</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+grad = svg.<span class="f">createRadialGradient</span>(<span class="n">100</span>, <span class="n">30</span>, <span class="n">100</span>, [
+    [<span class="n">0</span>,   <span class="s">"#4FC3F7"</span>],
+    [<span class="n">100</span>, <span class="s">"#0288D1"</span>]
+])
+svg.<span class="f">addCircle</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">80</span>, [:fill = grad])
+svg.<span class="f">addTextCentered</span>(<span class="s">"Ring"</span>, <span class="n">100</span>, <span class="n">115</span>, [:fill = <span class="s">"white"</span>, :fontSize = <span class="n">72</span>, :fontWeight = <span class="s">"bold"</span>])
+
+svg.<span class="f">save</span>(<span class="s">"logo.svg"</span>)</code></pre></div>
+<h2 id="infographic">Infographic<a class="anchor" href="#infographic">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">400</span>, <span class="n">300</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"#F5F5F5"</span>)
+
+svg.<span class="f">addText</span>(<span class="s">"Q4 Results"</span>, <span class="n">20</span>, <span class="n">30</span>, [:fontSize = <span class="n">20</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="s">"#CCC"</span>)
+
+svg.<span class="f">addRoundedRect</span>(<span class="n">20</span>, <span class="n">50</span>, <span class="n">110</span>, <span class="n">70</span>, <span class="n">5</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+svg.<span class="f">addText</span>(<span class="s">"Revenue"</span>, <span class="n">35</span>, <span class="n">75</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#1565C0"</span>])
+svg.<span class="f">addText</span>(<span class="s">"$1.2M"</span>,   <span class="n">35</span>, <span class="n">100</span>, [:fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+svg.<span class="f">addRoundedRect</span>(<span class="n">145</span>, <span class="n">50</span>, <span class="n">110</span>, <span class="n">70</span>, <span class="n">5</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])
+svg.<span class="f">addText</span>(<span class="s">"Growth"</span>, <span class="n">160</span>, <span class="n">75</span>,  [:fontSize = <span class="n">12</span>, :fill = <span class="s">"#2E7D32"</span>])
+svg.<span class="f">addText</span>(<span class="s">"+24%"</span>,   <span class="n">160</span>, <span class="n">100</span>, [:fontSize = <span class="n">18</span>, :fontWeight = <span class="s">"bold"</span>, :fill = <span class="s">"#333"</span>])
+
+data = [:labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>], :values = [<span class="n">30</span>, <span class="n">45</span>, <span class="n">60</span>]]
+svg.<span class="f">addBarChart</span>(data, <span class="n">20</span>, <span class="n">140</span>, <span class="n">360</span>, <span class="n">140</span>, [:title = <span class="s">"Monthly Trend"</span>])
+
+svg.<span class="f">save</span>(<span class="s">"infographic.svg"</span>)</code></pre></div>
+<h2 id="process-diagram">Process Diagram<a class="anchor" href="#process-diagram">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"svglib.ring"</span>
+
+svg = <span class="k">new</span> <span class="t">SVGWriter</span>(<span class="n">500</span>, <span class="n">150</span>)
+svg.<span class="f">setBackground</span>(<span class="s">"white"</span>)
+
+colors = [<span class="s">"#4CAF50"</span>, <span class="s">"#2196F3"</span>, <span class="s">"#FF9800"</span>, <span class="s">"#9C27B0"</span>]
+labels = [<span class="s">"Start"</span>, <span class="s">"Process"</span>, <span class="s">"Review"</span>, <span class="s">"Complete"</span>]
+
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">4</span>
+    x = <span class="n">20</span> + (i-<span class="n">1</span>) * <span class="n">120</span>
+    svg.<span class="f">addFlowchartBox</span>(labels[i], x, <span class="n">50</span>, <span class="n">90</span>, <span class="n">50</span>, [
+        :type = <span class="s">"rounded"</span>,
+        :fill = colors[i]
+    ])
+
+    <span class="k">if</span> i &lt; <span class="n">4</span>
+        svg.<span class="f">addConnector</span>(x + <span class="n">90</span>, <span class="n">75</span>, x + <span class="n">120</span>, <span class="n">75</span>, [:arrow = <span class="k">true</span>])
+    <span class="k">ok</span>
+<span class="k">next</span>
+
+svg.<span class="f">save</span>(<span class="s">"process.svg"</span>)</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

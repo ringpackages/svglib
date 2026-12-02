@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradients, patterns, filters and groups · SVGLib</title>
+<meta name="description" content="Gradients, patterns, filters, markers, clipping and groups.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html" class="cur">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Gradients, patterns, filters and groups</h1><p class="lead">Gradients, patterns, filters, markers, clipping and groups.</p>
+<h2 id="gradients">Gradients<a class="anchor" href="#gradients">#</a></h2>
+<h3 id="linear-gradient">Linear Gradient<a class="anchor" href="#linear-gradient">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>gradientUrl = svg.<span class="f">createLinearGradient</span>(x1, y1, x2, y2, stops)</code></pre></div>
+<p>Coordinates are percentages (0–100). Stops: <code>[[offset%, color], ...]</code></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>grad = svg.<span class="f">createLinearGradient</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">100</span>, <span class="n">0</span>, [
+    [<span class="n">0</span>,   <span class="s">"red"</span>],
+    [<span class="n">50</span>,  <span class="s">"yellow"</span>],
+    [<span class="n">100</span>, <span class="s">"green"</span>]
+])
+svg.<span class="f">addRect</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>, <span class="n">100</span>, [:fill = grad])</code></pre></div>
+<h3 id="radial-gradient">Radial Gradient<a class="anchor" href="#radial-gradient">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>gradientUrl = svg.<span class="f">createRadialGradient</span>(cx, cy, r, stops)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>grad = svg.<span class="f">createRadialGradient</span>(<span class="n">50</span>, <span class="n">50</span>, <span class="n">50</span>, [
+    [<span class="n">0</span>,   <span class="s">"white"</span>],
+    [<span class="n">100</span>, <span class="s">"blue"</span>]
+])
+svg.<span class="f">addCircle</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">80</span>, [:fill = grad])</code></pre></div>
+<h2 id="patterns">Patterns<a class="anchor" href="#patterns">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>patternUrl = svg.<span class="f">createStripePattern</span>(width, color1, color2, angle)
+patternUrl = svg.<span class="f">createDotPattern</span>(spacing, radius, color, bgColor)
+patternUrl = svg.<span class="f">createGridPattern</span>(spacing, strokeWidth, color, bgColor)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>stripes = svg.<span class="f">createStripePattern</span>(<span class="n">10</span>, <span class="s">"blue"</span>, <span class="s">"white"</span>, <span class="n">45</span>)
+svg.<span class="f">addRect</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>, <span class="n">100</span>, [:fill = stripes])</code></pre></div>
+<h2 id="filters">Filters<a class="anchor" href="#filters">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>filterUrl = svg.<span class="f">createBlurFilter</span>(stdDeviation)
+filterUrl = svg.<span class="f">createShadowFilter</span>(dx, dy, blur, color)
+filterUrl = svg.<span class="f">createGlowFilter</span>(blur, color)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>shadow = svg.<span class="f">createShadowFilter</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="n">3</span>, <span class="s">"gray"</span>)
+svg.<span class="f">addRect</span>(<span class="n">50</span>, <span class="n">50</span>, <span class="n">100</span>, <span class="n">60</span>, [:fill = <span class="s">"white"</span>, :filter = shadow])</code></pre></div>
+<h2 id="markers">Markers<a class="anchor" href="#markers">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>markerId = svg.<span class="f">createArrowMarker</span>(size, color)
+markerId = svg.<span class="f">createDotMarker</span>(size, color)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>arrow = svg.<span class="f">createArrowMarker</span>(<span class="n">8</span>, <span class="s">"black"</span>)
+svg.<span class="f">addLine</span>(<span class="n">50</span>, <span class="n">50</span>, <span class="n">200</span>, <span class="n">50</span>, [:stroke = <span class="s">"black"</span>, :strokeWidth = <span class="n">2</span>, :markerEnd = arrow])</code></pre></div>
+<h2 id="clipping">Clipping<a class="anchor" href="#clipping">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>clipUrl = svg.<span class="f">createCircleClip</span>(cx, cy, r)
+clipUrl = svg.<span class="f">createRectClip</span>(x, y, width, height)
+clipUrl = svg.<span class="f">createClipPath</span>(elements)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>clip = svg.<span class="f">createCircleClip</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">50</span>)
+svg.<span class="f">addRect</span>(<span class="n">50</span>, <span class="n">50</span>, <span class="n">100</span>, <span class="n">100</span>, [:fill = <span class="s">"blue"</span>, :clipPath = clip])</code></pre></div>
+<h2 id="groups">Groups<a class="anchor" href="#groups">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>groupId = svg.<span class="f">beginGroup</span>(options)
+<span class="c"># ... add elements ...</span>
+svg.<span class="f">endGroup</span>()</code></pre></div>
+<p>Group options: <code>:id</code>, <code>:opacity</code>, <code>:filter</code>, <code>:clipPath</code>, transform keys.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">beginGroup</span>([:id = <span class="s">"myGroup"</span>, :translate = [<span class="n">100</span>, <span class="n">50</span>]])
+svg.<span class="f">addRect</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">50</span>, <span class="n">30</span>, [:fill = <span class="s">"blue"</span>])
+svg.<span class="f">addCircle</span>(<span class="n">25</span>, <span class="n">15</span>, <span class="n">10</span>, [:fill = <span class="s">"red"</span>])
+svg.<span class="f">endGroup</span>()</code></pre></div>
+<div class="pager"><a href="api-shapes.html"><small>Previous</small>Canvas, shapes, paths and text</a><a class="next" href="api-charts.html"><small>Next</small>Charts, diagrams, icons and output</a></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

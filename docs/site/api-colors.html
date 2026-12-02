@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colors and constants · SVGLib</title>
+<meta name="description" content="Named and hex colors, special values, anchors, line caps and joins, font weights.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">S</span>SVGLib<small>SVG graphics for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<a href="tips.html">Migration, tips and troubleshooting</a>
+<h4>API reference</h4>
+<a href="options.html">Options reference</a>
+<a href="api-shapes.html">Canvas, shapes, paths and text</a>
+<a href="api-effects.html">Gradients, patterns, filters and groups</a>
+<a href="api-charts.html">Charts, diagrams, icons and output</a>
+<a href="api-colors.html" class="cur">Colors and constants</a>
+</nav>
+<main>
+<article>
+<h1>Colors and constants</h1><p class="lead">Named and hex colors, special values, anchors, line caps and joins, font weights.</p>
+<h2 id="color-reference">Color reference<a class="anchor" href="#color-reference">#</a></h2>
+<h3 id="named-colors">Named Colors<a class="anchor" href="#named-colors">#</a></h3>
+<p>black, white, red, green, blue, yellow, orange, purple, pink, gray/grey, navy, teal, maroon, silver, lime, aqua, cyan, fuchsia, magenta, olive, brown, coral, crimson, gold, indigo, ivory, khaki, lavender, salmon, tan, violet, wheat, skyblue, steelblue, tomato, turquoise</p>
+<h3 id="hex-colors">Hex Colors<a class="anchor" href="#hex-colors">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>svg.<span class="f">addCircle</span>(<span class="n">100</span>, <span class="n">100</span>, <span class="n">50</span>, [:fill = <span class="s">"#FF5733"</span>])
+svg.<span class="f">addCircle</span>(<span class="n">200</span>, <span class="n">100</span>, <span class="n">50</span>, [:fill = <span class="s">"FF5733"</span>])   <span class="c"># # is optional</span></code></pre></div>
+<h3 id="special-values">Special Values<a class="anchor" href="#special-values">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[:fill = <span class="s">"none"</span>]          <span class="c"># No fill</span>
+[:fill = <span class="s">"transparent"</span>]   <span class="c"># Transparent</span></code></pre></div>
+<h3 id="gradientpattern-urls">Gradient/Pattern URLs<a class="anchor" href="#gradientpattern-urls">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>grad = svg.<span class="f">createLinearGradient</span>(...)
+svg.<span class="f">addRect</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>, <span class="n">100</span>, [:fill = grad])   <span class="c"># Pass the URL string directly</span></code></pre></div>
+<h2 id="constants">Constants<a class="anchor" href="#constants">#</a></h2>
+<h3 id="anchors">Anchors<a class="anchor" href="#anchors">#</a></h3>
+<p><code>SVG_ANCHOR_START</code>, <code>SVG_ANCHOR_MIDDLE</code>, <code>SVG_ANCHOR_END</code></p>
+<h3 id="line-caps">Line Caps<a class="anchor" href="#line-caps">#</a></h3>
+<p><code>SVG_CAP_BUTT</code>, <code>SVG_CAP_ROUND</code>, <code>SVG_CAP_SQUARE</code></p>
+<h3 id="line-joins">Line Joins<a class="anchor" href="#line-joins">#</a></h3>
+<p><code>SVG_JOIN_MITER</code>, <code>SVG_JOIN_ROUND</code>, <code>SVG_JOIN_BEVEL</code></p>
+<h3 id="font-weights">Font Weights<a class="anchor" href="#font-weights">#</a></h3>
+<p><code>SVG_WEIGHT_NORMAL</code>, <code>SVG_WEIGHT_BOLD</code>, <code>SVG_WEIGHT_LIGHTER</code></p>
+<div class="pager"><a href="api-charts.html"><small>Previous</small>Charts, diagrams, icons and output</a><span></span></div>
+<footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
