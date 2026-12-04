@@ -52,7 +52,6 @@ SVGLib is a pure Ring library for creating Scalable Vector Graphics (SVG) files 
 - [Color Reference](#color-reference)
 - [Constants](#constants)
 - [Complete Examples](#complete-examples)
-- [Migration Guide (v1.x → v2.0)](#migration-guide-v1x--v20)
 - [Tips](#tips)
 - [Troubleshooting](#troubleshooting)
 - [Technical Notes](#technical-notes)
@@ -625,21 +624,6 @@ next
 
 svg.save("process.svg")
 ```
-
----
-
-## Migration Guide (v1.x → v2.0)
-
-| v1.x | v2.0 |
-|------|-------|
-| `svg.setFill("blue")` then `svg.addRect(...)` | `svg.addRect(..., [:fill = "blue"])` |
-| `svg.setStroke("black", 2)` | Pass `:stroke = "black", :strokeWidth = 2` in options |
-| `svg.noFill()` | Pass `:fill = "none"` in options |
-| `svg.noStroke()` | Omit `:stroke` (default is `"none"`) |
-| `svg.resetStyle()` | No-op; each call is already independent |
-| `svg.setFillOpacity(0.5)` | Pass `:fillOpacity = 0.5` in options |
-| `svg.setStrokeDash("5,3")` | Pass `:strokeDash = "5,3"` in options |
-| `svg.setFont("Arial", 16)` | Pass `:fontFamily = "Arial", :fontSize = 16` in options |
 
 ---
 
