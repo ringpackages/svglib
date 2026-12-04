@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Migration, tips and troubleshooting · SVGLib</title>
-<meta name="description" content="Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.">
+<title>Tips and troubleshooting · SVGLib</title>
+<meta name="description" content="Tips for drawing, and fixes for common problems.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -28,7 +28,7 @@
 <a href="getting-started.html">Getting started</a>
 <a href="examples.html">Complete examples</a>
 <a href="samples.html">Samples</a>
-<a href="tips.html" class="cur">Migration, tips and troubleshooting</a>
+<a href="tips.html" class="cur">Tips and troubleshooting</a>
 <h4>API reference</h4>
 <a href="options.html">Options reference</a>
 <a href="api-shapes.html">Canvas, shapes, paths and text</a>
@@ -38,9 +38,7 @@
 </nav>
 <main>
 <article>
-<h1>Migration, tips and troubleshooting</h1><p class="lead">Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.</p>
-<h2 id="migration-guide-v1x-to-v20">Migration guide (v1.x to v2.0)<a class="anchor" href="#migration-guide-v1x-to-v20">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th>v1.x</th><th>v2.0</th></tr></thead><tbody><tr><td><code>svg.setFill("blue")</code> then <code>svg.addRect(...)</code></td><td><code>svg.addRect(..., [:fill = "blue"])</code></td></tr><tr><td><code>svg.setStroke("black", 2)</code></td><td>Pass <code>:stroke = "black", :strokeWidth = 2</code> in options</td></tr><tr><td><code>svg.noFill()</code></td><td>Pass <code>:fill = "none"</code> in options</td></tr><tr><td><code>svg.noStroke()</code></td><td>Omit <code>:stroke</code> (default is <code>"none"</code>)</td></tr><tr><td><code>svg.resetStyle()</code></td><td>No-op; each call is already independent</td></tr><tr><td><code>svg.setFillOpacity(0.5)</code></td><td>Pass <code>:fillOpacity = 0.5</code> in options</td></tr><tr><td><code>svg.setStrokeDash("5,3")</code></td><td>Pass <code>:strokeDash = "5,3"</code> in options</td></tr><tr><td><code>svg.setFont("Arial", 16)</code></td><td>Pass <code>:fontFamily = "Arial", :fontSize = 16</code> in options</td></tr></tbody></table></div>
+<h1>Tips and troubleshooting</h1><p class="lead">Tips for drawing, and fixes for common problems.</p>
 <h2 id="tips">Tips<a class="anchor" href="#tips">#</a></h2>
 <ol><li>Pass <code>NULL</code> as options when you want all defaults.</li><li>Gradients and pattern URLs are plain strings; pass them as the <code>:fill</code> value.</li><li>Use <code>beginGroup</code> / <code>endGroup</code> to apply a shared transform or filter to many elements at once.</li><li>Filters can be performance-heavy; use them sparingly.</li><li>Use <code>setViewBox</code> to make SVGs scale responsively.</li></ol>
 <h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting">#</a></h2>

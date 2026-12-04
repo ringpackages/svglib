@@ -1,21 +1,7 @@
 ---
-title: Migration, tips and troubleshooting
-lead: Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.
+title: Tips and troubleshooting
+lead: Tips for drawing, and fixes for common problems.
 ---
-
-## Migration guide (v1.x to v2.0)
-
-| v1.x | v2.0 |
-|------|-------|
-| `svg.setFill("blue")` then `svg.addRect(...)` | `svg.addRect(..., [:fill = "blue"])` |
-| `svg.setStroke("black", 2)` | Pass `:stroke = "black", :strokeWidth = 2` in options |
-| `svg.noFill()` | Pass `:fill = "none"` in options |
-| `svg.noStroke()` | Omit `:stroke` (default is `"none"`) |
-| `svg.resetStyle()` | No-op; each call is already independent |
-| `svg.setFillOpacity(0.5)` | Pass `:fillOpacity = 0.5` in options |
-| `svg.setStrokeDash("5,3")` | Pass `:strokeDash = "5,3"` in options |
-| `svg.setFont("Arial", 16)` | Pass `:fontFamily = "Arial", :fontSize = 16` in options |
-
 
 ## Tips
 

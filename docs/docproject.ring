@@ -19,7 +19,7 @@ aDocProject = [
 		["getting-started","Getting started","Start"],
 		["examples","Complete examples","Start"],
 		["samples","Samples","Start"],
-		["tips","Migration, tips and troubleshooting","Start"],
+		["tips","Tips and troubleshooting","Start"],
 		["options","Options reference","API reference"],
 		["api-shapes","Canvas, shapes, paths and text","API reference"],
 		["api-effects","Gradients, patterns, filters and groups","API reference"],
