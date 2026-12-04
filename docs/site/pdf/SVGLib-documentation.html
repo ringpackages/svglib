@@ -73,7 +73,7 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
 .plaincover small { font-size: 13px; color: #aab; }
 </style></head><body>
 <section class="cover"><div class="plaincover"><h1>SVGLib</h1><p>SVG graphics for Ring</p><small>Create Scalable Vector Graphics (SVG) files in pure Ring: shapes, paths, text, gradients, patterns, filters, charts, diagrams and icons</small></div></section>
-<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-examples">Complete examples</a></li><li><a href="#p-samples">Samples</a></li><li><a href="#p-tips">Migration, tips and troubleshooting</a></li></ol><h2>API reference</h2><ol><li><a href="#p-options">Options reference</a></li><li><a href="#p-api-shapes">Canvas, shapes, paths and text</a></li><li><a href="#p-api-effects">Gradients, patterns, filters and groups</a></li><li><a href="#p-api-charts">Charts, diagrams, icons and output</a></li><li><a href="#p-api-colors">Colors and constants</a></li></ol></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-examples">Complete examples</a></li><li><a href="#p-samples">Samples</a></li><li><a href="#p-tips">Tips and troubleshooting</a></li></ol><h2>API reference</h2><ol><li><a href="#p-options">Options reference</a></li><li><a href="#p-api-shapes">Canvas, shapes, paths and text</a></li><li><a href="#p-api-effects">Gradients, patterns, filters and groups</a></li><li><a href="#p-api-charts">Charts, diagrams, icons and output</a></li><li><a href="#p-api-colors">Colors and constants</a></li></ol></section>
 <main><section class="part" id="p-index"><article>
 
 <h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
@@ -907,12 +907,10 @@ svg.<span class="f">save</span>(<span class="s">"process.svg"</span>)</code></pr
 
     svg.<span class="f">save</span>(<span class="s">"mcp_routing_flow.svg"</span>)
     ? <span class="s">"- mcp_routing_flow.svg created successfully!"</span></code></pre></div></details>
-<div class="pager"><a href="#p-examples"><small>Previous</small>Complete examples</a><a class="next" href="#p-tips"><small>Next</small>Migration, tips and troubleshooting</a></div>
+<div class="pager"><a href="#p-examples"><small>Previous</small>Complete examples</a><a class="next" href="#p-tips"><small>Next</small>Tips and troubleshooting</a></div>
 <footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
 </article></section><section class="part" id="p-tips"><article>
-<h1>Migration, tips and troubleshooting</h1><p class="lead">Move from version 1.x to 2.0, tips for drawing, and fixes for common problems.</p>
-<h2 id="p-tips-migration-guide-v1x-to-v20">Migration guide (v1.x to v2.0)<a class="anchor" href="#p-tips-migration-guide-v1x-to-v20">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th>v1.x</th><th>v2.0</th></tr></thead><tbody><tr><td><code>svg.setFill("blue")</code> then <code>svg.addRect(...)</code></td><td><code>svg.addRect(..., [:fill = "blue"])</code></td></tr><tr><td><code>svg.setStroke("black", 2)</code></td><td>Pass <code>:stroke = "black", :strokeWidth = 2</code> in options</td></tr><tr><td><code>svg.noFill()</code></td><td>Pass <code>:fill = "none"</code> in options</td></tr><tr><td><code>svg.noStroke()</code></td><td>Omit <code>:stroke</code> (default is <code>"none"</code>)</td></tr><tr><td><code>svg.resetStyle()</code></td><td>No-op; each call is already independent</td></tr><tr><td><code>svg.setFillOpacity(0.5)</code></td><td>Pass <code>:fillOpacity = 0.5</code> in options</td></tr><tr><td><code>svg.setStrokeDash("5,3")</code></td><td>Pass <code>:strokeDash = "5,3"</code> in options</td></tr><tr><td><code>svg.setFont("Arial", 16)</code></td><td>Pass <code>:fontFamily = "Arial", :fontSize = 16</code> in options</td></tr></tbody></table></div>
+<h1>Tips and troubleshooting</h1><p class="lead">Tips for drawing, and fixes for common problems.</p>
 <h2 id="p-tips-tips">Tips<a class="anchor" href="#p-tips-tips">#</a></h2>
 <ol><li>Pass <code>NULL</code> as options when you want all defaults.</li><li>Gradients and pattern URLs are plain strings; pass them as the <code>:fill</code> value.</li><li>Use <code>beginGroup</code> / <code>endGroup</code> to apply a shared transform or filter to many elements at once.</li><li>Filters can be performance-heavy; use them sparingly.</li><li>Use <code>setViewBox</code> to make SVGs scale responsively.</li></ol>
 <h2 id="p-tips-troubleshooting">Troubleshooting<a class="anchor" href="#p-tips-troubleshooting">#</a></h2>
@@ -931,7 +929,7 @@ svg.<span class="f">save</span>(<span class="s">"process.svg"</span>)</code></pr
 <p><strong>Important defaults:</strong></p>
 <ul><li><code>addLine</code> defaults <code>:stroke</code> to <code>"black"</code> when not specified (lines are invisible without a stroke).</li><li><code>addArc</code> defaults <code>:fill</code> to <code>"none"</code> and <code>:stroke</code> to <code>"black"</code>.</li><li>All other shapes default <code>:fill</code> to <code>"black"</code> and <code>:stroke</code> to <code>"none"</code>.</li></ul>
 <h2 id="p-options-api-reference">API Reference<a class="anchor" href="#p-options-api-reference">#</a></h2>
-<div class="pager"><a href="#p-tips"><small>Previous</small>Migration, tips and troubleshooting</a><a class="next" href="#p-api-shapes"><small>Next</small>Canvas, shapes, paths and text</a></div>
+<div class="pager"><a href="#p-tips"><small>Previous</small>Tips and troubleshooting</a><a class="next" href="#p-api-shapes"><small>Next</small>Canvas, shapes, paths and text</a></div>
 <footer class="site">SVGLib - SVG graphics for Ring, made with ringdoc.</footer>
 </article></section><section class="part" id="p-api-shapes"><article>
 <h1>Canvas, shapes, paths and text</h1><p class="lead">The SVGWriter class: canvas settings, basic shapes, paths and text.</p>
